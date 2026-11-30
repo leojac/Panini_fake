@@ -71,15 +71,11 @@ function prepararProducto(producto: (typeof catalogoMock.productos)[number]): Ma
     categorias: producto.categorias.filter((categoria): categoria is CategoriaManga =>
       esUnoDe(categoria, CATEGORIAS),
     ),
-    formato: esUnoDe(producto.formato, FORMATOS)
-      ? producto.formato
-      : 'tankobon',
+    formato: esUnoDe(producto.formato, FORMATOS) ? producto.formato : 'tankobon',
     presentacion: esUnoDe(producto.presentacion, PRESENTACIONES)
       ? producto.presentacion
       : 'pasta-blanda',
-    estadoSerie: esUnoDe(estadoNormalizado, ESTADOS_SERIE)
-      ? estadoNormalizado
-      : 'en-proceso',
+    estadoSerie: esUnoDe(estadoNormalizado, ESTADOS_SERIE) ? estadoNormalizado : 'en-proceso',
   };
 }
 

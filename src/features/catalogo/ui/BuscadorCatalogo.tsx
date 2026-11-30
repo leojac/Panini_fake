@@ -19,7 +19,7 @@ export function BuscadorCatalogo() {
 
   return (
     <form className={estilos.buscador} role="search" onSubmit={buscar}>
-      <label htmlFor={id} className="visually-hidden">
+      <label htmlFor={id} className="visuallyHidden">
         Buscar manga, series o autores
       </label>
       <input

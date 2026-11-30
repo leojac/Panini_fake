@@ -29,7 +29,7 @@
   --amarillo: #e4c235;
   --verde: #4cc47a;
   --verde-oscuro: #279455;
-  --rojo: #ff7777;
+  --rojo: #f77;
   --fondo: #0b1220;
   --fondo-suave: #1b2639;
   --superficie: #121d30;
@@ -48,7 +48,7 @@
 }
 
 html {
-  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
 }
 
 body {
@@ -96,7 +96,7 @@ select {
   margin-inline: auto;
 }
 
-.visually-hidden {
+.visuallyHidden {
   position: absolute;
   width: 1px;
   height: 1px;

@@ -21,7 +21,7 @@ export function TarjetaManga({ manga }: { manga: Manga }) {
         </Link>
         {manga.descuento > 0 && (
           <span className={estilos.descuento}>
-            -{manga.descuento}%<span className="visually-hidden"> de descuento</span>
+            -{manga.descuento}%<span className="visuallyHidden"> de descuento</span>
           </span>
         )}
         <div className={estilos.deseo}>
@@ -38,7 +38,7 @@ export function TarjetaManga({ manga }: { manga: Manga }) {
           <strong>{formatearPrecio(precioFinal(manga))}</strong>
           {manga.descuento > 0 && (
             <s className={estilos.lista}>
-              <span className="visually-hidden">Precio anterior </span>
+              <span className="visuallyHidden">Precio anterior </span>
               {formatearPrecio(manga.precioLista)}
             </s>
           )}

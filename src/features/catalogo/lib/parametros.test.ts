@@ -34,7 +34,7 @@ describe('leerParametros', () => {
 
   it('ignora valores inválidos en lugar de romper', () => {
     const lectura = leerParametros(
-      'orden=inventado&min=abc&max=-4&categoria=terror&categoria=shonen&categoria=shonen&pagina=-2',
+      'orden=inventado&min=abc&max=-4&categoria=no-existe&categoria=shonen&categoria=shonen&pagina=-2',
     );
     expect(lectura.orden).toBe('destacados');
     expect(lectura.precioMin).toBeNull();

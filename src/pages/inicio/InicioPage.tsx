@@ -63,7 +63,10 @@ export function InicioPage() {
               <span className={estilos.icono}>
                 <Icono size={22} aria-hidden="true" />
               </span>
-              <span><strong>{nombre}</strong><small>{texto}</small></span>
+              <span>
+                <strong>{nombre}</strong>
+                <small>{texto}</small>
+              </span>
               <ArrowRight className={estilos.flecha} size={18} aria-hidden="true" />
             </Link>
           ))}

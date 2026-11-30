@@ -49,7 +49,7 @@ export function BotonAnadir({
         )}
         {anadido ? 'Añadido' : etiqueta}
       </Boton>
-      <span className="visually-hidden" role="status">
+      <span className="visuallyHidden" role="status">
         {anadido ? `${manga.titulo} añadido al carrito` : ''}
       </span>
     </>

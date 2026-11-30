@@ -9,20 +9,28 @@ const CAPAS = ['app', 'pages', 'widgets', 'features', 'entities'];
 
 /** Una capa no importa las de arriba, y desde otra capa se importa la frontera (index.ts) del slice. */
 function reglaDeCapa(capasProhibidas) {
+  const patrones = [];
+
+  if (capasProhibidas.length > 0) {
+    patrones.push({
+      group: capasProhibidas.map((capa) => `@${capa}/*`),
+      message: 'Dirección de dependencias inválida: una capa solo importa las de abajo.',
+    });
+  }
+
+  const capasConSlices = CAPAS.slice(1);
+  if (capasConSlices.length > 0) {
+    patrones.push({
+      group: capasConSlices.map((capa) => `@${capa}/*/*`),
+      message:
+        'Importa desde la frontera pública del slice (index.ts), no desde un archivo interno.',
+    });
+  }
+
   return [
     'error',
     {
-      patterns: [
-        {
-          group: capasProhibidas.map((capa) => `@${capa}/*`),
-          message: 'Dirección de dependencias inválida: una capa solo importa las de abajo.',
-        },
-        {
-          group: CAPAS.slice(1).map((capa) => `@${capa}/*/*`),
-          message:
-            'Importa desde la frontera pública del slice (index.ts), no desde un archivo interno.',
-        },
-      ],
+      patterns: patrones,
     },
   ];
 }
@@ -43,8 +51,12 @@ export default tseslint.config(
     },
   },
   {
-    files: ['scripts/**', '*.config.{js,ts}'],
+    files: ['scripts/**', '*.config.{js,cjs,ts}', 'commitlint.config.cjs'],
     languageOptions: { globals: { ...globals.node } },
+  },
+  {
+    files: ['public/config.js'],
+    languageOptions: { globals: { ...globals.browser } },
   },
   { files: ['src/pages/**/*.{ts,tsx}'], rules: { 'no-restricted-imports': reglaDeCapa(['app']) } },
   {

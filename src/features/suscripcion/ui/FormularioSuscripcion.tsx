@@ -89,11 +89,7 @@ export function FormularioSuscripcion() {
         )}
       </div>
 
-      <Boton
-        className={estilos.enviar}
-        type="submit"
-        disabled={estado === 'enviando'}
-      >
+      <Boton className={estilos.enviar} type="submit" disabled={estado === 'enviando'}>
         {estado === 'enviando' ? 'Enviando…' : 'Suscribirme'}
       </Boton>
     </form>

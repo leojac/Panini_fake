@@ -52,18 +52,10 @@ function GestionUsuario() {
           <p>Elige cómo quieres ver la tienda.</p>
         </div>
         <div className={estilos.opcionesTema}>
-          <button
-            type="button"
-            aria-pressed={tema === 'claro'}
-            onClick={() => setTema('claro')}
-          >
+          <button type="button" aria-pressed={tema === 'claro'} onClick={() => setTema('claro')}>
             <Sun size={18} aria-hidden="true" /> Claro
           </button>
-          <button
-            type="button"
-            aria-pressed={tema === 'oscuro'}
-            onClick={() => setTema('oscuro')}
-          >
+          <button type="button" aria-pressed={tema === 'oscuro'} onClick={() => setTema('oscuro')}>
             <Moon size={18} aria-hidden="true" /> Oscuro
           </button>
         </div>
@@ -102,8 +94,14 @@ function GestionUsuario() {
               onChange={(evento) => setConfirmacion(evento.target.value)}
             />
           </label>
-          {mensaje && <p className={estilos.mensaje} role="status">{mensaje}</p>}
-          <button className={estilos.accion} type="submit">Actualizar contraseña</button>
+          {mensaje && (
+            <p className={estilos.mensaje} role="status">
+              {mensaje}
+            </p>
+          )}
+          <button className={estilos.accion} type="submit">
+            Actualizar contraseña
+          </button>
         </form>
       </section>
     </div>
@@ -129,7 +127,9 @@ function LibretaDirecciones() {
         <p className={estilos.vacio}>Todavía no guardas ninguna dirección.</p>
       ) : (
         <ul className={estilos.lista}>
-          {direcciones.map((item, indice) => <li key={`${item}-${indice}`}>{item}</li>)}
+          {direcciones.map((item, indice) => (
+            <li key={`${item}-${indice}`}>{item}</li>
+          ))}
         </ul>
       )}
       <form className={estilos.formulario} onSubmit={agregar}>
@@ -159,7 +159,9 @@ function Pedidos() {
       <p className={estilos.cifra}>0</p>
       <h3>Aún no tienes pedidos</h3>
       <p>Cuando hagas una compra, aquí podrás revisar su estado y los detalles.</p>
-      <Link className={estilos.enlace} to="/mangas">Explorar catálogo</Link>
+      <Link className={estilos.enlace} to="/mangas">
+        Explorar catálogo
+      </Link>
     </div>
   );
 }
@@ -189,9 +191,7 @@ function CreditoTienda() {
 }
 
 function PuntosRecompensa() {
-  const [saldo, setSaldo] = useState(
-    () => localStorage.getItem('panini-puntos-saldo') === 'true',
-  );
+  const [saldo, setSaldo] = useState(() => localStorage.getItem('panini-puntos-saldo') === 'true');
   const [vencimiento, setVencimiento] = useState(
     () => localStorage.getItem('panini-puntos-vencimiento') === 'true',
   );
@@ -254,7 +254,9 @@ export function CuentaContenido({ seccion }: { seccion: SeccionCuenta }) {
   return (
     <div className={estilos.contenido}>
       <div className={estilos.encabezado}>
-        <span className={estilos.avatar} aria-hidden="true">U</span>
+        <span className={estilos.avatar} aria-hidden="true">
+          U
+        </span>
         <div>
           <strong>Usuario de ejemplo</strong>
           <span>usuario@panini.demo</span>

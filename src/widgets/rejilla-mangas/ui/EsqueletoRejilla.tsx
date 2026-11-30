@@ -4,7 +4,7 @@ import estilos from './EsqueletoRejilla.module.css';
 export function EsqueletoRejilla({ cantidad = 8 }: { cantidad?: number }) {
   return (
     <div role="status">
-      <span className="visually-hidden">Cargando productos…</span>
+      <span className="visuallyHidden">Cargando productos…</span>
       <ul className={estilos.rejilla} aria-hidden="true">
         {Array.from({ length: cantidad }, (_, indice) => (
           <li key={indice} className={estilos.tarjeta}>

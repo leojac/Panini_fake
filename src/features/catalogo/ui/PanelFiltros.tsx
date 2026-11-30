@@ -54,7 +54,7 @@ export function PanelFiltros({ facetas, parametros, onCambiar, onLimpiar }: Pane
       <GrupoFiltro titulo="Precio" abierto>
         <form className={estilos.precio} onSubmit={aplicarPrecio}>
           <div className={estilos.campos}>
-            <label htmlFor={`${prefijo}-min`} className="visually-hidden">
+            <label htmlFor={`${prefijo}-min`} className="visuallyHidden">
               Precio mínimo
             </label>
             <input
@@ -67,7 +67,7 @@ export function PanelFiltros({ facetas, parametros, onCambiar, onLimpiar }: Pane
               onChange={(evento) => setMinimo(evento.target.value)}
             />
             <span aria-hidden="true">–</span>
-            <label htmlFor={`${prefijo}-max`} className="visually-hidden">
+            <label htmlFor={`${prefijo}-max`} className="visuallyHidden">
               Precio máximo
             </label>
             <input

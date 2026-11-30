@@ -63,10 +63,7 @@ export function Cabecera() {
             <Bell size={24} />
           </button>
           <BotonCarrito />
-          <MenuCuenta
-            onAbrir={setSeccionCuenta}
-            onCerrarSesion={() => setInfo('sesionCerrada')}
-          />
+          <MenuCuenta onAbrir={setSeccionCuenta} onCerrarSesion={() => setInfo('sesionCerrada')} />
         </div>
       </div>
 

@@ -15,18 +15,10 @@ interface PortadaProps {
 }
 
 /** Muestra la imagen del mock cuando existe; si falta, dibuja una portada temporal en SVG. */
-export function Portada({
-  titulo,
-  etiqueta,
-  matiz,
-  variante = 'frente',
-  imagen,
-}: PortadaProps) {
+export function Portada({ titulo, etiqueta, matiz, variante = 'frente', imagen }: PortadaProps) {
   const id = useId();
   const [imagenFallida, setImagenFallida] = useState('');
-  const rutaImagen = imagen
-    ? `${import.meta.env.BASE_URL}img/${imagen.replace(/^\/+/, '')}`
-    : '';
+  const rutaImagen = imagen ? `${import.meta.env.BASE_URL}img/${imagen.replace(/^\/+/, '')}` : '';
   const imagenDisponible = rutaImagen !== '' && rutaImagen !== imagenFallida;
   const arriba = `hsl(${matiz} 72% 46%)`;
   const abajo = `hsl(${(matiz + 45) % 360} 65% 20%)`;

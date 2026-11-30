@@ -43,7 +43,7 @@ export function FichaManga({ manga }: { manga: Manga }) {
           {manga.descuento > 0 && (
             <>
               <s className={estilos.lista}>
-                <span className="visually-hidden">Precio anterior </span>
+                <span className="visuallyHidden">Precio anterior </span>
                 {formatearPrecio(manga.precioLista)}
               </s>
               <span className={estilos.descuento}>

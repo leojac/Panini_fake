@@ -106,7 +106,9 @@
   color: var(--texto);
   text-decoration: none;
   box-shadow: var(--sombra);
-  transition: transform 160ms ease, border-color 160ms ease;
+  transition:
+    transform 160ms ease,
+    border-color 160ms ease;
 }
 
 .tarjeta:hover {

@@ -91,18 +91,20 @@ export function MenuCuenta({ onAbrir, onCerrarSesion }: MenuCuentaProps) {
           </div>
 
           <div className={estilos.resumen}>
-            <span>Recompensas <strong>0 puntos</strong></span>
-            <span>Monedero <strong>$0.00</strong></span>
-            <span>Crédito en tienda <strong>$0.00</strong></span>
+            <span>
+              Recompensas <strong>0 puntos</strong>
+            </span>
+            <span>
+              Monedero <strong>$0.00</strong>
+            </span>
+            <span>
+              Crédito en tienda <strong>$0.00</strong>
+            </span>
           </div>
 
           <div className={estilos.accesos}>
             {ACCESOS.map(({ seccion, etiqueta, Icono }) => (
-              <button
-                type="button"
-                key={seccion}
-                onClick={() => abrirSeccion(seccion)}
-              >
+              <button type="button" key={seccion} onClick={() => abrirSeccion(seccion)}>
                 <Icono size={17} aria-hidden="true" />
                 <span>{etiqueta}</span>
                 <ChevronRight size={16} aria-hidden="true" />
