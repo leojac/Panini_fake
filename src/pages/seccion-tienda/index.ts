@@ -1,0 +1,1 @@
+export { SeccionTiendaPage } from './SeccionTiendaPage';

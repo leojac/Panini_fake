@@ -1,0 +1,29 @@
+.boton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  width: 2.5rem;
+  height: 2.5rem;
+  border: 1px solid var(--borde);
+  border-radius: 999px;
+  background: var(--superficie);
+  color: var(--texto);
+  cursor: pointer;
+}
+
+.conTexto {
+  width: auto;
+  padding-inline: 1rem;
+  font-weight: 700;
+}
+
+.boton:hover {
+  border-color: var(--rojo);
+  color: var(--rojo);
+}
+
+.activo {
+  fill: var(--rojo);
+  color: var(--rojo);
+}

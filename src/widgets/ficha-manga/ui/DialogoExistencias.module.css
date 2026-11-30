@@ -1,0 +1,33 @@
+.producto {
+  margin: 0 0 1rem;
+  font-weight: 700;
+}
+
+.lista {
+  display: grid;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.fila {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.7rem 0;
+  border-bottom: 1px solid var(--borde);
+}
+
+.disponible {
+  color: var(--verde);
+}
+
+.agotado {
+  color: var(--rojo);
+}
+
+.nota {
+  margin: 1rem 0 0;
+  color: var(--texto-suave);
+  font-size: 0.85rem;
+}

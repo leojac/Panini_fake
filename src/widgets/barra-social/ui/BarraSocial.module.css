@@ -1,0 +1,36 @@
+.barra {
+  display: none;
+}
+
+@media (width >= 72rem) {
+  .barra {
+    position: fixed;
+    inset-block-start: 45%;
+    inset-inline-end: 0;
+    z-index: 10;
+    display: block;
+    overflow: hidden;
+    border-radius: 0.75rem 0 0 0.75rem;
+    background: var(--azul-700);
+    box-shadow: var(--sombra);
+  }
+
+  .lista {
+    display: grid;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .lista a {
+    display: grid;
+    place-items: center;
+    width: 3rem;
+    height: 3rem;
+    color: #fff;
+  }
+
+  .lista a:hover {
+    background: var(--azul-900);
+  }
+}

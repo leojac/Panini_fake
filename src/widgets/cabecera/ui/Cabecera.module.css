@@ -1,0 +1,63 @@
+.cabecera {
+  position: sticky;
+  inset-block-start: 0;
+  z-index: 20;
+  background: linear-gradient(90deg, var(--azul-900), var(--azul-700));
+  color: #fff;
+  box-shadow: 0 2px 10px rgb(11 31 77 / 35%);
+}
+
+.principal {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  min-height: 4rem;
+  padding-block: 0.35rem;
+}
+
+.icono {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 2.4rem;
+  height: 2.4rem;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: #fff;
+  cursor: pointer;
+}
+
+.icono:hover {
+  background: rgb(255 255 255 / 14%);
+}
+
+.menu {
+  display: grid;
+}
+
+.marca {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  color: #fff;
+  text-decoration: none;
+}
+
+.logo {
+  display: block;
+  width: clamp(8rem, 12vw, 11rem);
+  height: auto;
+}
+
+.acciones {
+  display: flex;
+  align-items: center;
+  margin-inline-start: auto;
+}
+
+@media (width < 48rem) {
+  .secundario {
+    display: none;
+  }
+}

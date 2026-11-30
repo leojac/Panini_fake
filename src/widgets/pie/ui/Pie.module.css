@@ -1,0 +1,86 @@
+.pie {
+  margin-block-start: 2rem;
+  background: linear-gradient(105deg, var(--azul-900), var(--azul-700));
+  color: #e8edfb;
+}
+
+.interior {
+  display: grid;
+  width: 100%;
+  gap: 0.25rem;
+  padding: 0.5rem clamp(1rem, 3vw, 2.5rem) 0;
+}
+
+.suscripcion {
+  display: grid;
+  grid-template-columns: minmax(15rem, 0.85fr) minmax(0, 2.5fr);
+  align-items: center;
+  gap: 1.25rem;
+  padding-block: 0.55rem;
+}
+
+.tituloSuscripcion {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  margin: 0;
+}
+
+.tituloSuscripcion svg {
+  color: #fff;
+  font-size: 1.5rem;
+}
+
+.tituloSuscripcion h2 {
+  margin: 0;
+  color: #fff;
+  font-size: 1rem;
+  font-weight: 500;
+}
+
+.contacto {
+  display: flex;
+  justify-content: center;
+  gap: 0.35rem;
+  margin: 0;
+  padding-block: 0.2rem;
+  font-size: 0.75rem;
+}
+
+.contacto a {
+  color: inherit;
+}
+
+.enlacesLegales ul {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.25rem 1rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: 0.72rem;
+}
+
+.enlacesLegales a {
+  color: inherit;
+}
+
+.legal {
+  margin: 0;
+  padding: 0.1rem 1rem 0.5rem;
+  color: #d3dcf5;
+  font-size: 0.68rem;
+  text-align: center;
+}
+
+@media (width < 48rem) {
+  .suscripcion {
+    grid-template-columns: 1fr;
+    gap: 0.65rem;
+  }
+
+  .contacto {
+    flex-wrap: wrap;
+  }
+}

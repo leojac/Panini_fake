@@ -1,0 +1,85 @@
+.pagina {
+  display: grid;
+  min-height: 55vh;
+  gap: 1.5rem;
+  padding-block: 1.5rem 4rem;
+}
+
+.panel {
+  display: grid;
+  min-height: 24rem;
+  align-content: center;
+  justify-items: center;
+  gap: 0.8rem;
+  padding: 2rem;
+  border: 1px solid var(--borde);
+  border-radius: var(--radio);
+  background: radial-gradient(ellipse at 50% 0, #e8efff, var(--superficie) 65%);
+  text-align: center;
+}
+
+.icono {
+  display: grid;
+  width: 4rem;
+  height: 4rem;
+  place-items: center;
+  border-radius: 1.25rem;
+  background: var(--azul-700);
+  color: #fff;
+}
+
+.ceja {
+  margin: 0.5rem 0 0;
+  color: var(--azul-700);
+  font-size: 0.78rem;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.panel h1 {
+  margin: 0;
+  font-size: clamp(2rem, 5vw, 3rem);
+}
+
+.etiquetas {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.5rem;
+}
+
+.etiquetas span {
+  padding: 0.3rem 0.7rem;
+  border: 1px solid var(--borde);
+  border-radius: 999px;
+  background: var(--superficie);
+  color: var(--azul-700);
+  font-size: 0.76rem;
+  font-weight: 750;
+}
+
+.descripcion {
+  margin: 0;
+  font-size: 1.2rem;
+}
+
+.detalle {
+  max-width: 38rem;
+  margin: 0;
+  color: var(--texto-suave);
+  line-height: 1.6;
+}
+
+.enlace {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-top: 0.6rem;
+  padding: 0.75rem 1rem;
+  border-radius: 0.6rem;
+  background: var(--azul-700);
+  color: #fff;
+  font-weight: 700;
+  text-decoration: none;
+}

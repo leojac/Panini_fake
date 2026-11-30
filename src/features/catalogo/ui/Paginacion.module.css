@@ -1,0 +1,50 @@
+.nav {
+  display: flex;
+  justify-content: center;
+  margin-block: 2rem 0;
+}
+
+.lista {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.35rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.boton {
+  display: grid;
+  place-items: center;
+  min-width: 2.5rem;
+  height: 2.5rem;
+  padding: 0 0.5rem;
+  border: 1px solid var(--borde);
+  border-radius: 0.5rem;
+  background: var(--superficie);
+  color: var(--texto);
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.boton:hover:not(:disabled) {
+  border-color: var(--azul-700);
+}
+
+.boton:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.actual {
+  border-color: var(--azul-700);
+  background: var(--azul-700);
+  color: #fff;
+}
+
+.hueco {
+  padding-inline: 0.25rem;
+  color: var(--texto-suave);
+}

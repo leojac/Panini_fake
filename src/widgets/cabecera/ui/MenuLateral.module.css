@@ -1,0 +1,21 @@
+.lista {
+  display: grid;
+  gap: 0.25rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.enlace {
+  display: block;
+  padding: 0.8rem 0.75rem;
+  border-radius: 0.5rem;
+  color: var(--texto);
+  font-size: 1.05rem;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.enlace:hover {
+  background: var(--fondo-suave);
+}

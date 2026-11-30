@@ -1,0 +1,107 @@
+# Panini — maqueta de tienda
+
+Frontend de una tienda de manga hecho con **React + TypeScript + Vite** siguiendo `ESTANDAR_REACT.md`.
+Todo está **mockeado**: las series, autores, portadas y existencias son ficticios y no hay backend ni compras
+reales. Es una versión rediseñada de la idea original, enfocada en la experiencia:
+
+- Catálogo con filtros en acordeón (categoría, estado, precio, formato, presentación, series, autores),
+  orden, etiquetas de filtros activos y paginación.
+- **Los filtros viven en la URL**: se pueden compartir, recargar y usar con "atrás".
+- Detalle con galería, existencias por sucursal, especificaciones y "Continúa con la serie".
+- Carrito (panel lateral), lista de deseos y suscripción con validación; todo persiste en `localStorage`.
+- Estados de **carga, vacío y error** en cada pantalla.
+
+> Marca y contenido son inventados a propósito: no usa logos, portadas ni nombres de ninguna editorial.
+> Para cambiar el nombre de la tienda: `VITE_APP_NAME` (ver `.env.example`).
+
+## Requisitos
+
+- Node 22.23.5 y npm >=10.8.2 (`nvm install 22.23.5 && nvm use`; ver `.nvmrc`). Comprueba con `node -v` y `npm -v` antes de instalar.
+
+## Primeros pasos
+
+```bash
+git init            # necesario para que Husky instale los hooks
+npm install         # genera package-lock.json: súbelo a Git
+npm run format      # una sola vez: normaliza el formato de los archivos iniciales
+npm run verify      # lint + estilos + formato + tipos + pruebas + build + presupuesto
+npm run dev         # http://localhost:5173
+```
+
+Para ver el estado de error, busca la palabra `error` en el buscador (el mock lo provoca a propósito).
+
+## Scripts
+
+| Script                       | Qué hace                                                           |
+| ---------------------------- | ------------------------------------------------------------------ |
+| `dev` / `build` / `preview`  | Servidor local, build (con `tsc -b`) y vista previa                |
+| `check`                      | ESLint + Stylelint + Prettier (solo revisa) + `tsc`                |
+| `test` / `test:coverage`     | Vitest + Testing Library, con umbrales de cobertura                |
+| `perf:budget` / `perf:check` | Presupuesto de bundle sobre `dist/` (`perf:check` construye antes) |
+| `verify`                     | Lo mismo que corre CI. No modifica archivos                        |
+| `lint:fix` / `format`        | Corrigen archivos                                                  |
+
+## Estructura (capas)
+
+```text
+src/
+  app/       arranque, router (basename), providers y layout
+  pages/     catalogo, detalle, deseos, no-encontrada
+  widgets/   cabecera, pie, barra-social, rejilla-mangas (tarjetas), ficha-manga
+  features/  catalogo (API mock, filtros, hooks), carrito, lista-deseos, suscripcion
+  entities/  manga (tipos, etiquetas, precio, existencias)
+  shared/    config (base, runtime, env), lib (texto, paginación), ui (botón, panel, portada…)
+  styles/    CSS global (variables)
+```
+
+Dirección de dependencias: `app → pages → widgets → features → entities → shared`. ESLint lo hace cumplir
+con `no-restricted-imports` y obliga a importar la frontera `index.ts` de cada slice. Las features no se
+coordinan entre sí: lo hacen los widgets (por ejemplo, la tarjeta une carrito y deseos).
+
+## Datos mock y cómo conectar una API real
+
+Los productos de muestra se cargan desde `mock-catalogo.ejemplo.json`; las series generadas en
+`src/features/catalogo/api/datos/` siguen como extras de demostración. Las imágenes del JSON se buscan
+en `public/img/` usando los nombres indicados en `imagenes` (WebP o AVIF); mientras falten, se muestra
+una portada temporal con “Imagen próximamente”. Las funciones de `src/features/catalogo/api/catalogoApi.ts` tienen la
+forma de un servicio real (asíncronas, con latencia simulada `VITE_MOCK_LATENCY_MS`) y los hooks usan
+TanStack Query. Para conectar un backend, reemplaza esas funciones por llamadas HTTP (cliente en
+`shared/api`) y valida las respuestas en el borde (Zod).
+
+## Base path y healthcheck
+
+Funciona en `/` y bajo un subpath: `VITE_BASE_HREF=/tienda/ npm run build`. El router usa
+`import.meta.env.BASE_URL` como `basename`. `GET {base}/health` devuelve 200 con `OK`.
+
+Pruebas mínimas: `/`, `/health`, `/tienda/`, `/tienda/health` y refrescar una ruta interna (`/manga/...`).
+
+## Configuración
+
+`index.html` carga `config.js` **antes** de la app; `src/shared/config/env.ts` es el único lugar que lee
+la configuración (`window.__APP_CONFIG__` con `import.meta.env` de respaldo). Todo es público: no pongas
+secretos aquí.
+
+| Variable               | Uso                                            |
+| ---------------------- | ---------------------------------------------- |
+| `VITE_BASE_HREF`       | Subpath de publicación (se hornea en el build) |
+| `VITE_APP_NAME`        | Nombre de la tienda                            |
+| `VITE_MOCK_LATENCY_MS` | Latencia simulada de la API mock               |
+
+## Docker
+
+```bash
+docker build --build-arg VITE_BASE_HREF=/tienda/ -t panini-fake:1.0.0 .
+docker run --rm -p 8080:80 -e VITE_APP_NAME="Mi Tienda" panini-fake:1.0.0   # http://localhost:8080/tienda/health
+```
+
+El contenedor regenera `config.js` al iniciar (`docker-entrypoint.sh`, que escribe exactamente las variables
+que lee `env.ts`) y luego arranca nginx. Nginx tiene fallback de SPA, `config.js` sin caché y assets con hash
+cacheados un año. `docker-compose.dev.yml` es para desarrollo y `docker-compose.prod.yml` para probar la
+imagen de producción. Nota: el entrypoint original de nginx (que procesa plantillas) se conserva; el script
+propio se instala como `/app-entrypoint.sh` y delega en él.
+
+## Accesibilidad
+
+HTML semántico, un `h1` por pantalla, diálogos nativos `<dialog>` (foco atrapado y Escape), botones de solo
+icono con `aria-label`, mensajes de formulario con `role="alert"`, y animaciones solo si el usuario no pidió
+reducir el movimiento. `eslint-plugin-jsx-a11y` está activo.

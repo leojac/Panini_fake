@@ -1,0 +1,66 @@
+import js from '@eslint/js';
+import jsxA11y from 'eslint-plugin-jsx-a11y';
+import reactHooks from 'eslint-plugin-react-hooks';
+import globals from 'globals';
+import tseslint from 'typescript-eslint';
+
+// Capas, de arriba abajo: app → pages → widgets → features → entities → shared.
+const CAPAS = ['app', 'pages', 'widgets', 'features', 'entities'];
+
+/** Una capa no importa las de arriba, y desde otra capa se importa la frontera (index.ts) del slice. */
+function reglaDeCapa(capasProhibidas) {
+  return [
+    'error',
+    {
+      patterns: [
+        {
+          group: capasProhibidas.map((capa) => `@${capa}/*`),
+          message: 'Dirección de dependencias inválida: una capa solo importa las de abajo.',
+        },
+        {
+          group: CAPAS.slice(1).map((capa) => `@${capa}/*/*`),
+          message:
+            'Importa desde la frontera pública del slice (index.ts), no desde un archivo interno.',
+        },
+      ],
+    },
+  ];
+}
+
+export default tseslint.config(
+  { ignores: ['dist/', 'coverage/', 'node_modules/'] },
+  js.configs.recommended,
+  ...tseslint.configs.recommended,
+  jsxA11y.flatConfigs.recommended,
+  {
+    files: ['src/**/*.{ts,tsx}'],
+    languageOptions: { globals: { ...globals.browser } },
+    plugins: { 'react-hooks': reactHooks },
+    rules: {
+      'react-hooks/rules-of-hooks': 'error',
+      'react-hooks/exhaustive-deps': 'error',
+      'no-restricted-imports': reglaDeCapa([]),
+    },
+  },
+  {
+    files: ['scripts/**', '*.config.{js,ts}'],
+    languageOptions: { globals: { ...globals.node } },
+  },
+  { files: ['src/pages/**/*.{ts,tsx}'], rules: { 'no-restricted-imports': reglaDeCapa(['app']) } },
+  {
+    files: ['src/widgets/**/*.{ts,tsx}'],
+    rules: { 'no-restricted-imports': reglaDeCapa(['app', 'pages']) },
+  },
+  {
+    files: ['src/features/**/*.{ts,tsx}'],
+    rules: { 'no-restricted-imports': reglaDeCapa(['app', 'pages', 'widgets']) },
+  },
+  {
+    files: ['src/entities/**/*.{ts,tsx}'],
+    rules: { 'no-restricted-imports': reglaDeCapa(['app', 'pages', 'widgets', 'features']) },
+  },
+  {
+    files: ['src/shared/**/*.{ts,tsx}'],
+    rules: { 'no-restricted-imports': reglaDeCapa(CAPAS) },
+  },
+);

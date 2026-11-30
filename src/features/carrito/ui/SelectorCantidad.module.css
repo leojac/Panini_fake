@@ -1,0 +1,33 @@
+.selector {
+  display: inline-flex;
+  align-items: center;
+  border: 1px solid var(--borde);
+  border-radius: 0.6rem;
+  background: var(--superficie);
+}
+
+.selector button {
+  display: grid;
+  place-items: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  border: 0;
+  background: transparent;
+  color: var(--texto);
+  cursor: pointer;
+}
+
+.selector button:hover:not(:disabled) {
+  background: var(--fondo-suave);
+}
+
+.selector button:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.selector output {
+  min-width: 2.25rem;
+  font-weight: 700;
+  text-align: center;
+}

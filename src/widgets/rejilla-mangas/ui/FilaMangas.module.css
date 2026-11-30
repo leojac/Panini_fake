@@ -1,0 +1,24 @@
+.fila {
+  margin-block-start: 3rem;
+}
+
+.titulo {
+  margin: 0 0 1rem;
+  font-size: 1.4rem;
+}
+
+.lista {
+  display: flex;
+  gap: 1.25rem;
+  margin: 0;
+  padding: 0.25rem 0.25rem 1rem;
+  overflow-x: auto;
+  list-style: none;
+  scroll-snap-type: x proximity;
+}
+
+.item {
+  flex: none;
+  width: 11.5rem;
+  scroll-snap-align: start;
+}

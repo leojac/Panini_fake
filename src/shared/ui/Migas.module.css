@@ -1,0 +1,26 @@
+.migas {
+  font-size: 0.9rem;
+}
+
+.lista {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.item:not(:last-child)::after {
+  content: '›';
+  margin-inline-start: 0.35rem;
+  color: var(--texto-suave);
+}
+
+.item a {
+  color: var(--azul-700);
+}
+
+.item span {
+  color: var(--texto-suave);
+}

@@ -1,0 +1,46 @@
+.rejilla {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(11.5rem, 1fr));
+  gap: 1.25rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.tarjeta {
+  display: grid;
+  gap: 0.6rem;
+  padding-bottom: 1rem;
+  border: 1px solid var(--borde);
+  border-radius: var(--radio);
+  background: var(--superficie);
+}
+
+.imagen {
+  aspect-ratio: 2 / 3;
+  background: var(--fondo-suave);
+}
+
+.linea {
+  height: 0.9rem;
+  margin-inline: 0.9rem;
+  border-radius: 0.4rem;
+  background: var(--fondo-suave);
+}
+
+.corta {
+  width: 50%;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .imagen,
+  .linea {
+    animation: pulso 1.2s ease-in-out infinite;
+  }
+}
+
+@keyframes pulso {
+  50% {
+    opacity: 0.55;
+  }
+}

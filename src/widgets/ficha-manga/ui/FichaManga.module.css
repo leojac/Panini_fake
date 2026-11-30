@@ -1,0 +1,143 @@
+.ficha {
+  display: grid;
+  grid-template-columns: minmax(15rem, 0.72fr) minmax(0, 1.85fr);
+  gap: 2rem clamp(2rem, 5vw, 4rem);
+  align-items: start;
+}
+
+.info {
+  position: relative;
+  display: grid;
+  gap: 0.8rem;
+  margin-top: 0.5rem;
+  padding: 2rem 1.5rem 1.5rem;
+  border: 1px solid var(--azul-900);
+  background: var(--superficie);
+}
+
+.serie {
+  margin: 0;
+  color: var(--texto-suave);
+  font-weight: 700;
+}
+
+.serie a {
+  color: inherit;
+  text-decoration-color: transparent;
+}
+
+.serie a:hover {
+  text-decoration-color: currentColor;
+}
+
+.titulo {
+  position: absolute;
+  top: -1.1rem;
+  left: 1.5rem;
+  max-width: calc(100% - 3rem);
+  margin: 0;
+  padding: 0.45rem 0.8rem;
+  overflow: hidden;
+  border-radius: 0.55rem;
+  background: linear-gradient(100deg, var(--azul-900), var(--azul-700));
+  color: #fff;
+  font-size: 1.15rem;
+  font-weight: 600;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.autor {
+  margin: 0;
+  color: var(--texto-suave);
+}
+
+.precios {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.25rem 0.75rem;
+  margin: 0.5rem 0 0;
+}
+
+.precio {
+  font-size: 1.7rem;
+}
+
+.lista {
+  color: var(--texto-suave);
+}
+
+.descuento {
+  padding: 0.2rem 0.65rem;
+  border-radius: 0.5rem;
+  background: var(--amarillo);
+  color: var(--texto);
+  font-size: 0.9rem;
+  font-weight: 800;
+}
+
+.disponible,
+.agotado {
+  margin: 0;
+  font-weight: 700;
+}
+
+.disponible {
+  color: var(--verde);
+}
+
+.agotado {
+  color: var(--rojo);
+}
+
+.compra {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.compra > :last-child {
+  flex: 1;
+  min-width: 10rem;
+}
+
+.secundarios {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.sinopsis h2,
+.especificaciones h2 {
+  margin: 0 0 0.5rem;
+  font-size: 1.2rem;
+}
+
+.sinopsis p {
+  max-width: 55rem;
+  margin: 0;
+  line-height: 1.55;
+}
+
+.especificaciones {
+  grid-column: 1 / -1;
+  margin-top: 0.25rem;
+}
+
+@media (width < 52rem) {
+  .ficha {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.75rem;
+  }
+
+  .ficha > :first-child {
+    width: min(100%, 23rem);
+    margin-inline: auto;
+  }
+
+  .especificaciones {
+    margin-top: 0;
+  }
+}

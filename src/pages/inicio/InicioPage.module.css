@@ -1,0 +1,169 @@
+.pagina {
+  padding-bottom: 3rem;
+}
+
+.hero {
+  background:
+    radial-gradient(ellipse at 78% 25%, rgb(67 112 201 / 55%), transparent 42%),
+    linear-gradient(120deg, var(--azul-900), var(--azul-700));
+  color: #fff;
+}
+
+.heroContenido {
+  display: grid;
+  min-height: 20rem;
+  align-content: center;
+  justify-items: start;
+  gap: 1rem;
+  padding-block: 3rem;
+}
+
+.hero h1 {
+  max-width: 42rem;
+  margin: 0;
+  font-size: clamp(2.2rem, 5vw, 4rem);
+  line-height: 1.05;
+}
+
+.hero p {
+  max-width: 38rem;
+  margin: 0;
+  color: rgb(255 255 255 / 82%);
+  font-size: 1.1rem;
+}
+
+.ceja {
+  margin: 0;
+  color: var(--azul-700);
+  font-size: 0.78rem;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.hero .ceja {
+  color: #ffdf31;
+}
+
+.cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  margin-top: 0.5rem;
+  padding: 0.8rem 1.1rem;
+  border-radius: 0.6rem;
+  background: #ffdf31;
+  color: #101a32;
+  font-weight: 800;
+  text-decoration: none;
+}
+
+.cta:hover {
+  background: #ffe968;
+}
+
+.secciones {
+  padding-block: 3rem 1rem;
+}
+
+.encabezado {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 1.25rem;
+}
+
+.encabezado h2 {
+  margin: 0.25rem 0 0;
+  font-size: clamp(1.5rem, 3vw, 2rem);
+}
+
+.encabezado > a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  color: var(--azul-700);
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.tarjetas {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+.tarjeta {
+  display: flex;
+  min-height: 7rem;
+  align-items: center;
+  gap: 0.8rem;
+  padding: 1rem;
+  border: 1px solid var(--borde);
+  border-radius: var(--radio);
+  background: var(--superficie);
+  color: var(--texto);
+  text-decoration: none;
+  box-shadow: var(--sombra);
+  transition: transform 160ms ease, border-color 160ms ease;
+}
+
+.tarjeta:hover {
+  transform: translateY(-3px);
+  border-color: var(--azul-700);
+}
+
+.tarjeta > span:nth-child(2) {
+  display: grid;
+  gap: 0.25rem;
+}
+
+.tarjeta small {
+  color: var(--texto-suave);
+  line-height: 1.4;
+}
+
+.icono {
+  display: grid;
+  flex: none;
+  width: 2.8rem;
+  height: 2.8rem;
+  place-items: center;
+  border-radius: 0.8rem;
+  background: #e9efff;
+  color: var(--azul-700);
+}
+
+.flecha {
+  flex: none;
+  margin-inline-start: auto;
+  color: var(--azul-700);
+}
+
+@media (width < 55rem) {
+  .tarjetas {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (width < 34rem) {
+  .heroContenido {
+    min-height: 18rem;
+  }
+
+  .encabezado {
+    align-items: start;
+    flex-direction: column;
+  }
+
+  .tarjetas {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tarjeta {
+    transition: none;
+  }
+}

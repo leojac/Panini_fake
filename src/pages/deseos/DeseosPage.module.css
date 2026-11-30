@@ -1,0 +1,21 @@
+.pagina {
+  display: grid;
+  gap: 1rem;
+  padding-block: 1.5rem 0;
+}
+
+.cabecera {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.cabecera h1 {
+  margin: 0;
+}
+
+.vacio {
+  display: grid;
+  justify-items: center;
+}

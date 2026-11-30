@@ -1,0 +1,92 @@
+.vacio {
+  display: grid;
+  justify-items: center;
+  gap: 1rem;
+  padding-block: 3rem;
+  color: var(--texto-suave);
+}
+
+.lista {
+  display: grid;
+  gap: 1rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.item {
+  display: flex;
+  gap: 1rem;
+  padding-bottom: 1rem;
+  border-bottom: 1px solid var(--borde);
+}
+
+.portada {
+  flex: none;
+  width: 4.5rem;
+  aspect-ratio: 2 / 3;
+  overflow: hidden;
+  border-radius: 0.4rem;
+}
+
+.datos {
+  display: grid;
+  flex: 1;
+  gap: 0.35rem;
+  align-content: start;
+  min-width: 0;
+}
+
+.titulo {
+  color: var(--texto);
+  font-weight: 700;
+}
+
+.precio {
+  margin: 0;
+  color: var(--texto-suave);
+}
+
+.acciones {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.quitar {
+  display: grid;
+  place-items: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--rojo);
+  cursor: pointer;
+}
+
+.quitar:hover {
+  background: #fdecec;
+}
+
+.resumen {
+  display: grid;
+  gap: 0.6rem;
+  padding-top: 1.25rem;
+}
+
+.total {
+  display: flex;
+  justify-content: space-between;
+  margin: 0 0 0.5rem;
+  font-size: 1.15rem;
+}
+
+.aviso {
+  margin: 0;
+  padding: 0.6rem 0.8rem;
+  border-radius: 0.5rem;
+  background: var(--azul-50);
+  color: var(--azul-900);
+  font-size: 0.9rem;
+}
