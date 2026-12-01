@@ -45,6 +45,9 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
+      - name: Normalizar nombre de imagen para GHCR
+        run: echo "IMAGE=${IMAGE,,}" >> "$GITHUB_ENV"
+
       - name: Construir imagen (sin publicar)
         run: docker build -t "$IMAGE:${{ github.sha }}" .
 
