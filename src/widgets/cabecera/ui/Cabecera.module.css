@@ -2,8 +2,8 @@
   position: sticky;
   inset-block-start: 0;
   z-index: 20;
-  background: linear-gradient(90deg, var(--azul-900), var(--azul-700));
-  color: #fff;
+  background: linear-gradient(90deg, var(--color-marca-profundo), var(--color-marca));
+  color: var(--color-texto-marca);
   box-shadow: 0 2px 10px rgb(11 31 77 / 35%);
 }
 
@@ -19,12 +19,12 @@
   display: grid;
   flex: none;
   place-items: center;
-  width: 2.4rem;
-  height: 2.4rem;
+  width: 2.75rem;
+  height: 2.75rem;
   border: 0;
   border-radius: 999px;
   background: transparent;
-  color: #fff;
+  color: var(--color-texto-marca);
   cursor: pointer;
 }
 
@@ -40,7 +40,7 @@
   display: inline-flex;
   flex: none;
   align-items: center;
-  color: #fff;
+  color: var(--color-texto-marca);
   text-decoration: none;
 }
 

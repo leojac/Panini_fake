@@ -34,5 +34,5 @@
 }
 
 .miniatura[aria-pressed='true'] {
-  border-color: var(--azul-700);
+  border-color: var(--color-accion);
 }

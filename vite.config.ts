@@ -10,8 +10,13 @@ export default defineConfig(({ mode }) => {
   const env = loadEnv(mode, process.cwd(), '');
   const base = normalizeBaseHref(env.VITE_BASE_HREF);
 
+  // Puerto asignado al proyecto; se cambia en .env con DEV_PORT.
+  const port = Number(env.DEV_PORT) || 5173;
+
   return {
     base,
+    server: { port, strictPort: true },
+    preview: { port, strictPort: true },
     plugins: [react()],
     resolve: {
       alias: {

@@ -1,7 +1,7 @@
 .pie {
   margin-block-start: 2rem;
-  background: linear-gradient(105deg, var(--azul-900), var(--azul-700));
-  color: #e8edfb;
+  background: linear-gradient(105deg, var(--color-marca-profundo), var(--color-marca));
+  color: var(--color-texto-footer);
 }
 
 .interior {
@@ -27,13 +27,13 @@
 }
 
 .tituloSuscripcion svg {
-  color: #fff;
+  color: var(--color-texto-marca);
   font-size: 1.5rem;
 }
 
 .tituloSuscripcion h2 {
   margin: 0;
-  color: #fff;
+  color: var(--color-texto-marca);
   font-size: 1rem;
   font-weight: 500;
 }
@@ -69,7 +69,7 @@
 .legal {
   margin: 0;
   padding: 0.1rem 1rem 0.5rem;
-  color: #d3dcf5;
+  color: var(--color-texto-footer-secundario);
   font-size: 0.68rem;
   text-align: center;
 }

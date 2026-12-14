@@ -16,7 +16,7 @@
 .grupo h3 {
   margin: 0 0 0.65rem;
   padding-bottom: 0.55rem;
-  border-bottom: 2px solid var(--azul-700);
+  border-bottom: 2px solid var(--color-marca);
   color: var(--texto);
   font-size: 0.95rem;
 }

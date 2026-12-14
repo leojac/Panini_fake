@@ -2,7 +2,8 @@ import { type FormEvent, useId, useState } from 'react';
 import { Boton } from '@shared/ui';
 import type { Facetas } from '../lib/facetas';
 import { contarFiltrosActivos, type ParametrosCatalogo } from '../lib/parametros';
-import { alternarValor, leerPrecio } from '../lib/seleccion';
+import { leerPrecio } from '../lib/seleccion';
+import { FiltroMultiple } from './FiltroMultiple';
 import { GrupoFiltro } from './GrupoFiltro';
 import estilos from './PanelFiltros.module.css';
 
@@ -35,22 +36,50 @@ export function PanelFiltros({ facetas, parametros, onCambiar, onLimpiar }: Pane
         </Boton>
       </div>
 
-      <GrupoFiltro
-        titulo="Categorías"
-        abierto
-        opciones={facetas.categorias}
-        seleccionados={parametros.categorias}
-        onAlternar={(valor) =>
-          onCambiar({ categorias: alternarValor(parametros.categorias, valor) })
-        }
-      />
-      <GrupoFiltro
-        titulo="Estado de la serie"
-        abierto
-        opciones={facetas.estados}
-        seleccionados={parametros.estados}
-        onAlternar={(valor) => onCambiar({ estados: alternarValor(parametros.estados, valor) })}
-      />
+      <div className={estilos.filtros}>
+        <FiltroMultiple
+          id={`${prefijo}-categorias`}
+          titulo="Categorías"
+          opciones={facetas.categorias}
+          seleccionados={parametros.categorias}
+          onCambiar={(categorias) => onCambiar({ categorias })}
+        />
+        <FiltroMultiple
+          id={`${prefijo}-estados`}
+          titulo="Estado de la serie"
+          opciones={facetas.estados}
+          seleccionados={parametros.estados}
+          onCambiar={(estados) => onCambiar({ estados })}
+        />
+        <FiltroMultiple
+          id={`${prefijo}-formatos`}
+          titulo="Formato"
+          opciones={facetas.formatos}
+          seleccionados={parametros.formatos}
+          onCambiar={(formatos) => onCambiar({ formatos })}
+        />
+        <FiltroMultiple
+          id={`${prefijo}-presentaciones`}
+          titulo="Presentación"
+          opciones={facetas.presentaciones}
+          seleccionados={parametros.presentaciones}
+          onCambiar={(presentaciones) => onCambiar({ presentaciones })}
+        />
+        <FiltroMultiple
+          id={`${prefijo}-series`}
+          titulo="Series"
+          opciones={facetas.series}
+          seleccionados={parametros.series}
+          onCambiar={(series) => onCambiar({ series })}
+        />
+        <FiltroMultiple
+          id={`${prefijo}-autores`}
+          titulo="Autores"
+          opciones={facetas.autores}
+          seleccionados={parametros.autores}
+          onCambiar={(autores) => onCambiar({ autores })}
+        />
+      </div>
       <GrupoFiltro titulo="Precio" abierto>
         <form className={estilos.precio} onSubmit={aplicarPrecio}>
           <div className={estilos.campos}>
@@ -85,32 +114,6 @@ export function PanelFiltros({ facetas, parametros, onCambiar, onLimpiar }: Pane
           </Boton>
         </form>
       </GrupoFiltro>
-      <GrupoFiltro
-        titulo="Formato"
-        opciones={facetas.formatos}
-        seleccionados={parametros.formatos}
-        onAlternar={(valor) => onCambiar({ formatos: alternarValor(parametros.formatos, valor) })}
-      />
-      <GrupoFiltro
-        titulo="Presentación"
-        opciones={facetas.presentaciones}
-        seleccionados={parametros.presentaciones}
-        onAlternar={(valor) =>
-          onCambiar({ presentaciones: alternarValor(parametros.presentaciones, valor) })
-        }
-      />
-      <GrupoFiltro
-        titulo="Series"
-        opciones={facetas.series}
-        seleccionados={parametros.series}
-        onAlternar={(valor) => onCambiar({ series: alternarValor(parametros.series, valor) })}
-      />
-      <GrupoFiltro
-        titulo="Autores"
-        opciones={facetas.autores}
-        seleccionados={parametros.autores}
-        onAlternar={(valor) => onCambiar({ autores: alternarValor(parametros.autores, valor) })}
-      />
     </div>
   );
 }

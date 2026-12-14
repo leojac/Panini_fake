@@ -30,8 +30,8 @@
   height: 2.75rem;
   place-items: center;
   border-radius: 50%;
-  background: var(--azul-50);
-  color: var(--azul-700);
+  background: var(--color-fondo-resaltado);
+  color: var(--color-accion);
   font-weight: 800;
 }
 
@@ -66,6 +66,7 @@
 
 .opcionesTema {
   display: flex;
+  flex-wrap: wrap;
   gap: 0.6rem;
 }
 
@@ -73,7 +74,7 @@
 .accion,
 .enlace {
   display: inline-flex;
-  min-height: 2.4rem;
+  min-height: 2.75rem;
   align-items: center;
   justify-content: center;
   gap: 0.45rem;
@@ -91,9 +92,9 @@
 
 .opcionesTema button[aria-pressed='true'],
 .accion {
-  border-color: var(--azul-700);
-  background: var(--azul-700);
-  color: #fff;
+  border-color: var(--color-accion-fondo);
+  background: var(--color-accion-fondo);
+  color: var(--color-accion-texto);
 }
 
 .formulario {
@@ -110,7 +111,7 @@
 
 .formulario input {
   width: 100%;
-  min-height: 2.5rem;
+  min-height: 2.75rem;
   padding: 0.5rem 0.7rem;
   border: 1px solid var(--borde);
   border-radius: 0.55rem;
@@ -126,7 +127,7 @@
 
 .mensaje {
   margin: 0;
-  color: var(--verde);
+  color: var(--color-exito);
   font-size: 0.85rem;
 }
 
@@ -164,13 +165,13 @@
   height: 3rem;
   place-items: center;
   border-radius: 50%;
-  background: var(--azul-50);
-  color: var(--azul-700);
+  background: var(--color-fondo-resaltado);
+  color: var(--color-accion);
   font-weight: 800;
 }
 
 .saldo strong {
-  color: var(--azul-700);
+  color: var(--color-accion);
   font-size: 1.8rem;
 }
 
@@ -190,7 +191,7 @@
   height: 1rem;
   flex: none;
   margin-top: 0.2rem;
-  accent-color: var(--azul-700);
+  accent-color: var(--color-accion);
 }
 
 .pie {

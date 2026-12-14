@@ -12,7 +12,7 @@
 }
 
 .codigo {
-  color: var(--azul-700);
+  color: var(--color-accion);
   font-size: 5rem;
   font-weight: 900;
   line-height: 1;

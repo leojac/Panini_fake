@@ -9,8 +9,8 @@
 .selector button {
   display: grid;
   place-items: center;
-  width: 2.5rem;
-  height: 2.5rem;
+  width: 2.75rem;
+  min-height: 2.75rem;
   border: 0;
   background: transparent;
   color: var(--texto);
@@ -22,7 +22,8 @@
 }
 
 .selector button:disabled {
-  opacity: 0.4;
+  background: var(--color-fondo-deshabilitado);
+  color: var(--color-texto-deshabilitado);
   cursor: not-allowed;
 }
 

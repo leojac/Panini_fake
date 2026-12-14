@@ -29,7 +29,7 @@
   border: 1px solid rgb(255 255 255 / 45%);
   border-radius: 999px;
   background: rgb(11 31 77 / 88%);
-  color: #fff;
+  color: var(--color-texto-marca);
   font-size: 0.68rem;
   font-weight: 800;
   letter-spacing: 0.04em;
@@ -38,7 +38,7 @@
 }
 
 .titulo {
-  fill: #fff;
+  fill: var(--color-texto-marca);
   font-family: system-ui, sans-serif;
   font-size: 22px;
   font-weight: 900;

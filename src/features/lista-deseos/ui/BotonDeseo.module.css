@@ -3,8 +3,8 @@
   align-items: center;
   justify-content: center;
   gap: 0.5rem;
-  width: 2.5rem;
-  height: 2.5rem;
+  min-width: 2.75rem;
+  min-height: 2.75rem;
   border: 1px solid var(--borde);
   border-radius: 999px;
   background: var(--superficie);
@@ -19,11 +19,11 @@
 }
 
 .boton:hover {
-  border-color: var(--rojo);
-  color: var(--rojo);
+  border-color: var(--color-error);
+  color: var(--color-error);
 }
 
 .activo {
-  fill: var(--rojo);
-  color: var(--rojo);
+  fill: var(--color-error);
+  color: var(--color-error);
 }

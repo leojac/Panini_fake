@@ -6,7 +6,7 @@ services:
         VITE_BASE_HREF: ${VITE_BASE_HREF:-/}
     image: panini-fake:local
     ports:
-      - '8080:80'
+      - '${APP_PORT:-8083}:80'
     environment:
       VITE_APP_NAME: ${VITE_APP_NAME:-Panini}
       VITE_MOCK_LATENCY_MS: ${VITE_MOCK_LATENCY_MS:-350}

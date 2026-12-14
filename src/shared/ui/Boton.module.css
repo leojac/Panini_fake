@@ -4,7 +4,7 @@
   justify-content: center;
   gap: 0.5rem;
   min-height: 2.75rem;
-  padding: 0.5rem 1.1rem;
+  padding: var(--espacio-2) var(--espacio-5);
   border: 2px solid transparent;
   border-radius: 0.6rem;
   font: inherit;
@@ -14,7 +14,9 @@
 }
 
 .boton:disabled {
-  opacity: 0.55;
+  border-color: var(--color-borde);
+  background: var(--color-fondo-deshabilitado);
+  color: var(--color-texto-deshabilitado);
   cursor: not-allowed;
 }
 
@@ -24,31 +26,31 @@
 }
 
 .primario {
-  background: var(--azul-700);
-  color: #fff;
+  background: var(--color-accion-fondo);
+  color: var(--color-accion-texto);
 }
 
 .primario:hover:not(:disabled) {
-  background: var(--azul-900);
+  background: var(--color-accion-hover);
 }
 
 .exito {
-  background: var(--verde);
-  color: #fff;
+  background: var(--color-exito-fondo);
+  color: var(--color-texto-sobre-exito);
 }
 
 .exito:hover:not(:disabled) {
-  background: var(--verde-oscuro);
+  background: var(--color-exito-hover);
 }
 
 .secundario {
-  border-color: var(--azul-700);
+  border-color: var(--color-accion);
   background: var(--superficie);
-  color: var(--azul-700);
+  color: var(--color-accion);
 }
 
 .secundario:hover:not(:disabled) {
-  background: var(--azul-50);
+  background: var(--color-fondo-resaltado);
 }
 
 .fantasma {

@@ -11,7 +11,7 @@
     display: block;
     overflow: hidden;
     border-radius: 0.75rem 0 0 0.75rem;
-    background: var(--azul-700);
+    background: var(--color-marca);
     box-shadow: var(--sombra);
   }
 
@@ -23,14 +23,18 @@
   }
 
   .lista a {
-    display: grid;
-    place-items: center;
-    width: 3rem;
-    height: 3rem;
-    color: #fff;
+    display: flex;
+    min-width: 7.5rem;
+    min-height: 2.75rem;
+    align-items: center;
+    gap: 0.65rem;
+    padding: 0.5rem 0.75rem;
+    color: var(--color-texto-marca);
+    font-size: 0.8rem;
+    text-decoration: none;
   }
 
   .lista a:hover {
-    background: var(--azul-900);
+    background: var(--color-marca-profundo);
   }
 }

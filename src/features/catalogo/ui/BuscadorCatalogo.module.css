@@ -11,12 +11,12 @@
   padding: 0 3rem 0 1rem;
   border: 2px solid transparent;
   border-radius: 999px;
-  background: #fff;
-  color: var(--texto);
+  background: var(--color-superficie);
+  color: var(--color-texto);
 }
 
 .buscador input::placeholder {
-  color: #5c6680;
+  color: var(--color-texto-placeholder);
 }
 
 .buscador button {
@@ -25,9 +25,9 @@
   inset-inline-end: 0.35rem;
   display: grid;
   place-items: center;
-  width: 2.5rem;
+  width: 2.75rem;
   border: 0;
   background: none;
-  color: var(--azul-700);
+  color: var(--color-accion);
   cursor: pointer;
 }

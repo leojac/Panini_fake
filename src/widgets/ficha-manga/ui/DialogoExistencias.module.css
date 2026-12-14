@@ -19,11 +19,11 @@
 }
 
 .disponible {
-  color: var(--verde);
+  color: var(--color-exito);
 }
 
 .agotado {
-  color: var(--rojo);
+  color: var(--color-error);
 }
 
 .nota {

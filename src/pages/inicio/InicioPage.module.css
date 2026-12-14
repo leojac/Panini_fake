@@ -5,8 +5,8 @@
 .hero {
   background:
     radial-gradient(ellipse at 78% 25%, rgb(67 112 201 / 55%), transparent 42%),
-    linear-gradient(120deg, var(--azul-900), var(--azul-700));
-  color: #fff;
+    linear-gradient(120deg, var(--color-marca-profundo), var(--color-marca));
+  color: var(--color-texto-marca);
 }
 
 .heroContenido {
@@ -34,7 +34,7 @@
 
 .ceja {
   margin: 0;
-  color: var(--azul-700);
+  color: var(--color-accion);
   font-size: 0.78rem;
   font-weight: 800;
   letter-spacing: 0.1em;
@@ -42,7 +42,7 @@
 }
 
 .hero .ceja {
-  color: #ffdf31;
+  color: var(--color-texto-marca);
 }
 
 .cta {
@@ -52,14 +52,14 @@
   margin-top: 0.5rem;
   padding: 0.8rem 1.1rem;
   border-radius: 0.6rem;
-  background: #ffdf31;
-  color: #101a32;
+  background: var(--color-acento);
+  color: var(--color-texto-acento);
   font-weight: 800;
   text-decoration: none;
 }
 
 .cta:hover {
-  background: #ffe968;
+  background: var(--color-acento-hover);
 }
 
 .secciones {
@@ -83,7 +83,7 @@
   display: inline-flex;
   align-items: center;
   gap: 0.4rem;
-  color: var(--azul-700);
+  color: var(--color-accion);
   font-weight: 700;
   text-decoration: none;
 }
@@ -98,8 +98,8 @@
   display: flex;
   min-height: 7rem;
   align-items: center;
-  gap: 0.8rem;
-  padding: 1rem;
+  gap: var(--espacio-3);
+  padding: var(--espacio-4);
   border: 1px solid var(--borde);
   border-radius: var(--radio);
   background: var(--superficie);
@@ -113,7 +113,7 @@
 
 .tarjeta:hover {
   transform: translateY(-3px);
-  border-color: var(--azul-700);
+  border-color: var(--color-accion);
 }
 
 .tarjeta > span:nth-child(2) {
@@ -133,14 +133,14 @@
   height: 2.8rem;
   place-items: center;
   border-radius: 0.8rem;
-  background: #e9efff;
-  color: var(--azul-700);
+  background: var(--color-fondo-resaltado);
+  color: var(--color-accion);
 }
 
 .flecha {
   flex: none;
   margin-inline-start: auto;
-  color: var(--azul-700);
+  color: var(--color-accion);
 }
 
 @media (width < 55rem) {

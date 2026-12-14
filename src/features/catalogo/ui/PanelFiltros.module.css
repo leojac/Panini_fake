@@ -31,10 +31,18 @@
 .campos input {
   width: 100%;
   min-width: 0;
-  height: 2.5rem;
+  min-height: 2.75rem;
   padding: 0 0.6rem;
   border: 1px solid var(--borde);
   border-radius: 0.5rem;
   background: var(--superficie);
   color: var(--texto);
+}
+
+/* Cada faceta es un MultiSelect con etiqueta flotante; el espacio deja ver la etiqueta. */
+.filtros {
+  display: grid;
+  gap: 1.25rem;
+  padding: 1.25rem 0 1rem;
+  border-bottom: 1px solid var(--borde);
 }

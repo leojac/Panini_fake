@@ -18,8 +18,8 @@
 .boton {
   display: grid;
   place-items: center;
-  min-width: 2.5rem;
-  height: 2.5rem;
+  min-width: 2.75rem;
+  min-height: 2.75rem;
   padding: 0 0.5rem;
   border: 1px solid var(--borde);
   border-radius: 0.5rem;
@@ -30,18 +30,20 @@
 }
 
 .boton:hover:not(:disabled) {
-  border-color: var(--azul-700);
+  border-color: var(--color-accion);
 }
 
 .boton:disabled {
-  opacity: 0.45;
+  border-color: var(--color-borde);
+  background: var(--color-fondo-deshabilitado);
+  color: var(--color-texto-deshabilitado);
   cursor: not-allowed;
 }
 
 .actual {
-  border-color: var(--azul-700);
-  background: var(--azul-700);
-  color: #fff;
+  border-color: var(--color-accion-fondo);
+  background: var(--color-accion-fondo);
+  color: var(--color-accion-texto);
 }
 
 .hueco {

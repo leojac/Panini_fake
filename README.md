@@ -1,8 +1,9 @@
 # Panini — maqueta de tienda
 
 Frontend de una tienda de manga hecho con **React + TypeScript + Vite** siguiendo `ESTANDAR_REACT.md`.
-Todo está **mockeado**: las series, autores, portadas y existencias son ficticios y no hay backend ni compras
-reales. Es una versión rediseñada de la idea original, enfocada en la experiencia:
+La tienda, existencias y compras son de demostración; el catálogo mezcla datos de ejemplo con
+imágenes proporcionadas para la maqueta. No hay backend ni compras reales. Es una versión rediseñada
+de la idea original, enfocada en la experiencia:
 
 - Catálogo con filtros en acordeón (categoría, estado, precio, formato, presentación, series, autores),
   orden, etiquetas de filtros activos y paginación.
@@ -11,8 +12,9 @@ reales. Es una versión rediseñada de la idea original, enfocada en la experien
 - Carrito (panel lateral), lista de deseos y suscripción con validación; todo persiste en `localStorage`.
 - Estados de **carga, vacío y error** en cada pantalla.
 
-> Marca y contenido son inventados a propósito: no usa logos, portadas ni nombres de ninguna editorial.
-> Para cambiar el nombre de la tienda: `VITE_APP_NAME` (ver `.env.example`).
+> La tienda, las compras y los datos transaccionales son de demostración; algunas imágenes y
+> nombres de producto corresponden a recursos Panini proporcionados para la maqueta. Para cambiar
+> el nombre visible de la tienda: `VITE_APP_NAME` (ver `.env.example`).
 
 ## Requisitos
 
@@ -25,7 +27,7 @@ git init            # necesario para que Husky instale los hooks
 npm install         # genera package-lock.json: súbelo a Git
 npm run format      # una sola vez: normaliza el formato de los archivos iniciales
 npm run verify      # lint + estilos + formato + tipos + pruebas + build + presupuesto
-npm run dev         # http://localhost:5173
+npm run dev         # http://localhost:5173 (DEV_PORT)
 ```
 
 Para ver el estado de error, busca la palabra `error` en el buscador (el mock lo provoca a propósito).
@@ -91,8 +93,15 @@ secretos aquí.
 
 ```bash
 docker build --build-arg VITE_BASE_HREF=/tienda/ -t panini-fake:1.0.0 .
-docker run --rm -p 8080:80 -e VITE_APP_NAME="Mi Tienda" panini-fake:1.0.0   # http://localhost:8080/tienda/health
+docker run --rm -p 8083:80 -e VITE_APP_NAME="Mi Tienda" panini-fake:1.0.0   # http://localhost:8083/tienda/health
 ```
+
+Con Compose: `docker compose -f docker-compose.prod.yml up --build` (producción, `http://localhost:8083`) o
+`docker compose -f docker-compose.dev.yml up` (hot reload, `http://localhost:5173`).
+
+Puertos (se cambian en `.env`, ver `.env.example`): `DEV_PORT=5173` para `npm run dev`/`preview` y
+`APP_PORT=8083` para el contenedor de `docker-compose.prod.yml`. Son los asignados a este proyecto en la
+tabla de puertos de los estándares, así que puede correr a la vez que los demás.
 
 El contenedor regenera `config.js` al iniciar (`docker-entrypoint.sh`, que escribe exactamente las variables
 que lee `env.ts`) y luego arranca nginx. Nginx tiene fallback de SPA, `config.js` sin caché y assets con hash
@@ -105,3 +114,8 @@ propio se instala como `/app-entrypoint.sh` y delega en él.
 HTML semántico, un `h1` por pantalla, diálogos nativos `<dialog>` (foco atrapado y Escape), botones de solo
 icono con `aria-label`, mensajes de formulario con `role="alert"`, y animaciones solo si el usuario no pidió
 reducir el movimiento. `eslint-plugin-jsx-a11y` está activo.
+
+## Diseño de interfaz
+
+Los temas, tokens, patrones de acción y estados, iconografía y validaciones visuales pendientes están
+documentados en [`docs/diseno-interfaz.md`](docs/diseno-interfaz.md).

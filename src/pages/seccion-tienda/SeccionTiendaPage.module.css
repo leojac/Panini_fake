@@ -14,7 +14,11 @@
   padding: 2rem;
   border: 1px solid var(--borde);
   border-radius: var(--radio);
-  background: radial-gradient(ellipse at 50% 0, #e8efff, var(--superficie) 65%);
+  background: radial-gradient(
+    ellipse at 50% 0,
+    var(--color-fondo-resaltado),
+    var(--color-superficie) 65%
+  );
   text-align: center;
 }
 
@@ -24,13 +28,13 @@
   height: 4rem;
   place-items: center;
   border-radius: 1.25rem;
-  background: var(--azul-700);
-  color: #fff;
+  background: var(--color-marca);
+  color: var(--color-texto-marca);
 }
 
 .ceja {
   margin: 0.5rem 0 0;
-  color: var(--azul-700);
+  color: var(--color-accion);
   font-size: 0.78rem;
   font-weight: 800;
   letter-spacing: 0.1em;
@@ -54,7 +58,7 @@
   border: 1px solid var(--borde);
   border-radius: 999px;
   background: var(--superficie);
-  color: var(--azul-700);
+  color: var(--color-accion);
   font-size: 0.76rem;
   font-weight: 750;
 }
@@ -78,8 +82,8 @@
   margin-top: 0.6rem;
   padding: 0.75rem 1rem;
   border-radius: 0.6rem;
-  background: var(--azul-700);
-  color: #fff;
+  background: var(--color-accion-fondo);
+  color: var(--color-accion-texto);
   font-weight: 700;
   text-decoration: none;
 }
